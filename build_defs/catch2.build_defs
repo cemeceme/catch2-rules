@@ -68,8 +68,15 @@ def cc_catch2_test(name:str, srcs:list=[], hdrs:list=[], compiler_flags:list&cfl
         test_only=True
     )
 
-    # The command to use to run the test. TODO implement support for code coverage among other things. 
-    test_cmd = join_path(package_name(), binName) + " -r junit::out=$RESULTS_FILE"
+    # The command to use to run the test. TODO implement support for code coverage among other things.
+    testBinaryPath = package_name()
+    if(testBinaryPath == ""):
+        # Add ./ in front of binary name if in the root folder of the repo, as else the command is looked for within PATH.
+        testBinaryPath = "./" + binName
+    else:
+        testBinaryPath = join_path(testBinaryPath, binName)
+        
+    test_cmd = testBinaryPath + " -r junit::out=$RESULTS_FILE"
 
     # Build rule that just runs the test.
     return build_rule(

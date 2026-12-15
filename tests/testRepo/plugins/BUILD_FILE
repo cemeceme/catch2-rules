@@ -1,0 +1,31 @@
+
+# Include external repos as explicitly from github, as the e2e environment seems to modify the plugin_repo rule.
+github_repo(
+    name = "cc-repo",
+    revision = "v0.7.3",
+    repo = "please-build/cc-rules",
+)
+
+subrepo(
+    name = "cc",
+    dep = ":cc-repo",
+    plugin = True
+)
+
+github_repo(
+    name = "cmake-repo",
+    revision = "master",
+    repo = "cemeceme/cmake-rules",
+)
+
+subrepo(
+    name = "cmake",
+    dep = ":cmake-repo",
+    plugin = True
+)
+
+plugin_repo(
+    name = "catch2",
+    revision = "e2e",
+    plugin = "catch2"
+)

@@ -1,10 +1,6 @@
 
 [please]
-version = >=17.8.7
-
-#[Parse]
-#preloadbuilddefs = plugins/BUILD
-#preloadsubinclude = ///cc//build_defs:cc
+version = >=17.36.0
 
 [Plugin "cc"]
 Target = //plugins:cc
@@ -13,13 +9,17 @@ DefaultOptCppflags = --std=c++17 -O3 -pipe -DNDEBUG -Wall -Werror -fmax-errors=5
 [Plugin "cmake"]
 Target = //plugins:cmake
 
+[Plugin "e2e"]
+Target = //plugins:e2e
+DefaultPlugin = //tests:catch2-rules
+
+
 [PluginDefinition]
 name = catch2
 
-
-; [PluginConfig "version"]
-; ConfigKey = version
-; DefaultValue = v3.5.3
-; Inherit = true
-; Type = str
-; Help = The version of catch2 to use.
+[PluginConfig "version"]
+ConfigKey = version
+DefaultValue = "v3.16.1"
+Inherit = true
+Type = str
+Help = The version of catch2 to use.

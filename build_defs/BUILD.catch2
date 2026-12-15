@@ -4,15 +4,15 @@ subinclude("///cmake//build_defs:cmake")
 
 # Rule to generate the configuration file.
 cmake_configure_file(
- name = "config",
- src = "src/catch2/catch_user_config.hpp.in",
- out = "src/catch2/catch_user_config.hpp",
- variables =  # TODO set through plugin configuration.
- {
-  "CATCH_CONFIG_CONSOLE_WIDTH":"80",
-  "CATCH_CONFIG_DEFAULT_REPORTER":"console",
- },
- visibility = ["PUBLIC"]
+    name = "config",
+    src = "src/catch2/catch_user_config.hpp.in",
+    out = "src/catch2/catch_user_config.hpp",
+    variables =  # TODO set through plugin configuration.
+    {
+        "CATCH_CONFIG_CONSOLE_WIDTH":"80",
+        "CATCH_CONFIG_DEFAULT_REPORTER":"console",
+    },
+    visibility = ["PUBLIC"]
 )
 
 # List of cmake defines that the bazel rule defines:
@@ -71,19 +71,19 @@ cmake_configure_file(
 # Rule to build the bulk of catch2, without the main file.
 # Note that this only works if needs_transitive_deps is set to false for the rules within cc_library
 cc_library(
- name = "catch2",
- srcs = glob("src/**.cpp", "**/catch_main.cpp"),
- hdrs = glob("src/**.hpp"),
- deps = [":config"],
- includes = ["src/"],
- visibility = ["PUBLIC"]
+    name = "catch2",
+    srcs = glob("src/**.cpp", "**/catch_main.cpp"),
+    hdrs = glob("src/**.hpp"),
+    deps = [":config"],
+    includes = ["src/"],
+    visibility = ["PUBLIC"]
 )
 
 # Separate rule for main, as this is configurable for catch2.
 cc_library(
- name = "catch2main",
- srcs = ["src/catch2/internal/catch_main.cpp"],
- deps = [":catch2", ":config"],  # For now, re-include config, even though it should be available, but there seems to be a please bug.
- includes = ["src/"],
- visibility = ["PUBLIC"]
+    name = "catch2main",
+    srcs = ["src/catch2/internal/catch_main.cpp"],
+    deps = [":catch2", ":config"],  # For now, re-include config, even though it should be available, but there seems to be a please bug.
+    includes = ["src/"],
+    visibility = ["PUBLIC"]
 )

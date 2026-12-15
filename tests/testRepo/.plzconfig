@@ -1,0 +1,18 @@
+
+# [please]
+# version = >=17.36.0
+
+[Parse]
+# Include both BUILD_FILE and BUILD, since additional plugins will be using BUILD files.
+BuildFileName = BUILD_FILE
+BuildFileName = BUILD
+
+[Plugin "cc"]
+Target = //plugins:cc
+DefaultOptCppflags = --std=c++17 -O3 -pipe -DNDEBUG -Wall -Werror -fmax-errors=5
+
+[Plugin "cmake"]
+Target = //plugins:cmake
+
+[Plugin "catch2"]
+Target = //plugins:catch2

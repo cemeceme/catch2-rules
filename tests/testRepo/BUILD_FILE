@@ -1,0 +1,16 @@
+subinclude("///cc//build_defs:cc")
+subinclude("///catch2//build_defs:catch2")
+
+
+cc_catch2_test(
+    name = "passTest",
+    srcs = ["pass.cpp"],
+    hdrs = ["functions.h"]
+)
+
+cc_catch2_test(
+    name = "failTest",
+    srcs = ["fail.cpp"],
+    hdrs = ["functions.h"]
+)
+
