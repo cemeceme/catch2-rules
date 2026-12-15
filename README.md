@@ -34,7 +34,7 @@ deps              (list)        : Dependent rules.
 worker            (str)         : Reference to worker script, A persistent worker process that is used to set up the test. TODO, this is not yet implemented.
 data              (list)        : Runtime data files for this test.
 visibility        (list)        : Visibility declaration for this rule.
-flags             (str)         : Flags to apply to the test invocation.
+flags             (list)        : Flags to apply to the test invocation.
 labels            (list)        : Labels to attach to this test.
 flaky             (bool | int)  : If true the test will be marked as flaky and automatically retried.
 defines           (list | dict) : A list or dict of defines to use when compiling.
